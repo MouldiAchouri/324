@@ -1,0 +1,27 @@
+name:
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+    tags:
+      - 'v*'
+
+  pull_request:
+    branches:
+      -main
+
+  workflow_dispatch:
+
+jobs:
+  test-logic:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Affichage du message
+        run: |
+          echo "le workflow a été déclencher par : ${{ github.event_name }}"
+          echo "Sur la branche ou tag : ${{ github.ref }}"
